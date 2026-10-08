@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: feedrankai_app
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=development
+      - LOG_LEVEL=info
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - DATA_DIR=/app/data
+      - EXPERIMENTS_DIR=/app/experiments
+      - MODELS_DIR=/app/data/models
+      - CONFIGS_DIR=/app/configs
+      - LOGS_DIR=/app/logs
+    volumes:
+      - ./data:/app/data
+      - ./experiments:/app/experiments
+      - ./logs:/app/logs
+      - ./configs:/app/configs
+    restart: unless-stopped
+
+  frontend:
+    image: node:20-alpine
+    container_name: feedrankai_frontend
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "5173:5173"
+    command: sh -c "npm install && npm run dev -- --host"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+    depends_on:
+      - app
+    restart: unless-stopped

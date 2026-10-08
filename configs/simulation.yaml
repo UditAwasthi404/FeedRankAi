@@ -1,0 +1,29 @@
+# ==============================================================================
+# Simulation Configuration
+# ==============================================================================
+
+num_users: 10000
+
+num_posts: 100000
+
+average_session_length: 20
+
+scroll_depth_decay: 0.15
+
+candidate_posts: 100
+
+max_interests_per_user: 6
+
+min_interests_per_user: 3
+
+behavioral_factors:
+
+  interest_match: 0.45
+
+  quality_score: 0.20
+
+  freshness: 0.15
+
+  creator_affinity: 0.10
+
+  popularity: 0.10

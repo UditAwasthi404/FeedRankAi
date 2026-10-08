@@ -1,0 +1,25 @@
+# Directories
+**/__pycache__/
+.pytest_cache/
+.mypy_cache/
+.git/
+.github/
+.vscode/
+data/
+experiments/
+logs/
+frontend/node_modules/
+frontend/dist/
+feedrankai.egg-info/
+.agents/
+
+# Files
+.env
+.env.local
+*.log
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.pkl
+*.index
